@@ -16,7 +16,11 @@
     const sidebar = document.getElementById('siteSidebar');
 
     // Botão de menu do header (três traços - controla AMBAS as funções)
-    const headerMenuBtn = document.querySelector('.header-menu-btn');
+    // Nota: Em desktop apareça na sidebar, em mobile aparece no header
+    const headerMenuBtn = document.querySelector('.header-menu-btn-mobile');
+
+    // Botão hamburger da sidebar (novo - desktop)
+    const sidebarHamburgerBtn = document.querySelector('.sidebar-hamburger');
 
     // Overlay escuro que aparece ao abrir sidebar em mobile
     const overlay = document.getElementById('sidebarOverlay');
@@ -196,7 +200,7 @@
      * Chamado após o DOM estar pronto
      */
     function setupEventListeners() {
-        // ==================== BOTÃO DE MENU DO HEADER ====================
+        // ==================== BOTÃO DE MENU DO HEADER (Mobile) ====================
         // Clique nos 3 traços = 
         //   - Desktop: contrai/expande sidebar
         //   - Mobile: abre/fecha sidebar
@@ -204,6 +208,17 @@
             headerMenuBtn.addEventListener('click', function (e) {
                 e.preventDefault();
                 // Função inteligente que detecta o contexto
+                handleHeaderClick();
+            });
+        }
+
+        // ==================== BOTÃO HAMBURGER DA SIDEBAR (Desktop) ====================
+        // Clique no hamburger do rodapé da sidebar = contrair/expandir (desktop só)
+        // Em mobile, este botão fica escondido via CSS (hide-mobile)
+        if (sidebarHamburgerBtn) {
+            sidebarHamburgerBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                // Em desktop: togla contração | Em mobile: botão está escondido
                 handleHeaderClick();
             });
         }

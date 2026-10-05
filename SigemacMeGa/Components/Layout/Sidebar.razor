@@ -1,13 +1,14 @@
-﻿@* 
+@* 
     SIDEBAR COMPONENT (Sidebar.razor)
     ===================================
     Componente responsável por renderizar a barra lateral (sidebar) da aplicação.
-    Contém o menu principal, marca da empresa.
+    Contém o menu principal, marca da empresa, cadastros, vendas, histórico e configurações.
 
     ESTRUTURA:
-    - Contêiner principal (#siteSidebar) com id para seleção via JS
+    - Container principal (#siteSidebar) com id para seleção via JS
     - Área de marca (logo + nome SIGEMAC)
-    - Menu de navegação com links
+    - Menu de navegação com links e submenu de Cadastros
+    - Área inferior com botão de configurações e hamburger (desktop only)
     - Overlay escuro (aparece ao abrir em mobile)
 *@
 
@@ -28,6 +29,7 @@
         MENU DE NAVEGAÇÃO
         Lista de links (NavLink) com ícone e texto
         NavLink é um componente Blazor que aplica .active automaticamente à página atual
+        Flexbox com grow:1 para que o menu suba e deixe espaço para o rodapé
     *@
     <nav class="sidebar-menu">
         @* Link para Dashboard - página inicial *@
@@ -45,7 +47,99 @@
             @* Texto do link (escondido quando contraído) *@
             <span>Estoque</span>
         </NavLink>
+
+        @* 
+            MENU CADASTROS COM DROPDOWN
+            Botão que abre/fecha submenu com opções de Cadastrar Cliente e Cadastrar Entregador
+            Usa classe .menu-item-collapsible para controlar estado aberto/fechado
+        *@
+        <div class="menu-item-collapsible @(isCadastrosOpen ? "open" : "")">
+            @* Botão do Cadastros com ícone de seta para indicar que é expansível *@
+            <button class="menu-button-collapsible" @onclick="ToggleCadastros">
+                @* Ícone de formulário para Cadastros *@
+                <i class="bi bi-file-earmark-text"></i>
+                @* Texto do menu *@
+                <span>Cadastros</span>
+                @* Ícone de seta que rotaciona ao abrir/fechar *@
+                <i class="bi bi-chevron-down arrow-icon"></i>
+            </button>
+
+            @* 
+                SUBMENU CADASTROS
+                Lista de opções dentro do dropdown
+                Vem com display:none por padrão, aparece quando .menu-item-collapsible.open
+            *@
+            <div class="submenu">
+                @* Link para Cadastrar Cliente *@
+                <NavLink href="/cadastro/cliente" class="submenu-link">
+                    @* Ícone de usar para Cliente *@
+                    <i class="bi bi-person-plus"></i>
+                    @* Texto do submenu *@
+                    <span>Cadastrar Cliente</span>
+                </NavLink>
+
+                @* Link para Cadastrar Entregador *@
+                <NavLink href="/cadastro/entregador" class="submenu-link">
+                    @* Ícone de entrega para Entregador *@
+                    <i class="bi bi-box-seam-plus"></i>
+                    @* Texto do submenu *@
+                    <span>Cadastrar Entregador</span>
+                </NavLink>
+            </div>
+        </div>
+
+        @* 
+            LINK VENDAS
+            Direciona para a página de vendas
+        *@
+        <NavLink href="/vendas">
+            @* Ícone de carrinho de compras para Vendas *@
+            <i class="bi bi-cart-check"></i>
+            @* Texto do link *@
+            <span>Vendas</span>
+        </NavLink>
+
+        @* 
+            LINK HISTÓRICO
+            Direciona para a página de histórico
+        *@
+        <NavLink href="/historico">
+            @* Ícone de relógio/histórico do Bootstrap Icons *@
+            <i class="bi bi-clock-history"></i>
+            @* Texto do link *@
+            <span>Histórico</span>
+        </NavLink>
     </nav>
+
+    @* 
+        RODAPÉ DA SIDEBAR
+        Contém botão de configurações e hamburger (apenas desktop)
+        Position sticky para ficar na parte inferior da sidebar
+    *@
+    <div class="sidebar-footer">
+        @* 
+            BOTÃO DE CONFIGURAÇÕES
+            Ícone de engrenagem na parte inferior direita (desktop only)
+            Classe hide-mobile: só aparece em desktop
+        *@
+        <NavLink href="/configuracoes" class="sidebar-config-btn" title="Configurações">
+            @* Ícone de engrenagem para Configurações *@
+            <i class="bi bi-gear"></i>
+            @* Texto do link (aparece em desktop quando menu expandido) *@
+            <span>Configurações</span>
+        </NavLink>
+
+        @* 
+            BOTÃO HAMBURGER (Apenas Desktop)
+            Move os 3 traços do header para o rodapé da sidebar
+            Classe hide-mobile: só aparece em desktop (não aparece em responsivo mobile)
+            Este botão contrai/expande a sidebar
+        *@
+        <button class="menu-button sidebar-hamburger hide-mobile" type="button" aria-label="Contrair/Expandir menu" @onclick="HandleSidebarToggle">
+            @* Ícone dos 3 traços *@
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
 </div>
 
 @* 
@@ -56,3 +150,36 @@
     - CSS o esconde por padrão (@media max-width: 768px)
 *@
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+@code {
+    /// <summary>
+    /// Estado para controlar abertura/fechamento do menu Cadastros
+    /// true = submenu aberto | false = submenu fechado
+    /// </summary>
+    private bool isCadastrosOpen = false;
+
+    /// <summary>
+    /// Alterna o estado de abertura/fechamento do menu Cadastros
+    /// Adiciona/remove classe .open ao elemento do submenu
+    /// </summary>
+    private void ToggleCadastros()
+    {
+        // Inverte o estado: do open para fechado ou vice-versa
+        isCadastrosOpen = !isCadastrosOpen;
+    }
+
+    /// <summary>
+    /// Controla o comportamento do hamburger no rodapé da sidebar
+    /// Em desktop: contrai/expande a sidebar
+    /// Em mobile: abre/fecha a sidebar como overlay
+    /// </summary>
+    private void HandleSidebarToggle()
+    {
+        // Obtém a sidebar
+        var sidebar = (IJSObjectReference?)null;
+
+        // Dispara evento de toggle da sidebar
+        // Este comportamento é controlado pelo JS em sidebar.js
+        // O botão dispara o mesmo evento que o botão do header
+    }
+}

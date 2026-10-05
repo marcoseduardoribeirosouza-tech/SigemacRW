@@ -144,6 +144,16 @@ h1:focus {
     transition: transform 0.3s ease;
 }
 
+/* 
+ * HAMBÚRGUER MOBILE
+ * Versão do hamburger que aparece APENAS em mobile
+ * Em desktop fica escondido (display: none)
+ */
+.header-menu-btn-mobile {
+    /* Escondido por padrão (desktop) */
+    display: none;
+}
+
 /* ==================== ESTILOS DA SIDEBAR ==================== */
 
 /*
@@ -168,6 +178,10 @@ h1:focus {
 .sidebar {
     /* Necessário para posicionar o botão de toggle com position: absolute */
     position: relative;
+
+    /* Layout flex para organizar marca + menu + footer verticalmente */
+    display: flex;
+    flex-direction: column;
 
     /* Largura padrão: 250px (expansão normal) */
     width: 250px;
@@ -239,6 +253,20 @@ h1:focus {
 .sidebar-menu {
     /* Padding: espaçamento interno do menu */
     padding: 20px 12px;
+
+    /* Flex: 1 faz o menu ocupar o espaço disponível (cresce para empurrar footer para baixo) */
+    flex: 1;
+
+    /* Overflow-y: auto permite scroll vertical se o menu ficar muito grande */
+    overflow-y: auto;
+
+    /* Esconder scrollbar em Firefox */
+    scrollbar-width: none;
+}
+
+/* Esconder scrollbar no Chrome, Safari e Edge */
+.sidebar-menu::-webkit-scrollbar {
+    display: none;
 }
 
     .sidebar-menu a {
@@ -264,6 +292,208 @@ h1:focus {
         text-align: center;
         font-size: 19px;
     }
+
+/*
+ * MENU DROPDOWN - CADASTROS
+ * Container do item que contém submenu expansível
+ */
+.menu-item-collapsible {
+    /* Container para agrupar botão e submenu */
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+}
+
+/* 
+ * BOTÃO EXPANSÍVEL (Cadastros)
+ * Botão que abre/fecha o submenu
+ */
+.menu-button-collapsible {
+    /* Remove estilos padrão do botão HTML */
+    border: none;
+    background: transparent;
+    color: #d8d8d8;
+
+    /* Layout flex para alinhar ícone, texto e seta */
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    /* Mesmos espaçamentos do NavLink */
+    padding: 13px 15px;
+    margin-bottom: 0;
+
+    /* Rounded e cursor */
+    border-radius: 8px;
+    cursor: pointer;
+
+    /* Transição para efeitos ao hover */
+    transition: all 0.3s ease;
+
+    /* Largura total para preencher a sidebar */
+    width: 100%;
+    text-align: left;
+}
+
+/* Efeito hover no botão expansível */
+.menu-button-collapsible:hover {
+    color: white;
+    background-color: #f28c28;
+}
+
+/* Ícone da seta no botão expansível */
+.menu-button-collapsible .arrow-icon {
+    margin-left: auto; /* Empurra a seta para a direita */
+    font-size: 14px;
+    transition: transform 0.3s ease; /* Rotaciona a seta ao abrir */
+}
+
+/* Rotaciona a seta quando o submenu está aberto */
+.menu-item-collapsible.open .menu-button-collapsible .arrow-icon {
+    transform: rotate(180deg); /* Seta aponta para cima */
+}
+
+/*
+ * SUBMENU CADASTROS
+ * Lista de opções dentro do dropdown (como Cadastrar Cliente, Entregador)
+ * Começa oculto (display: none) e aparece quando .open
+ */
+.submenu {
+    /* Oculto por padrão */
+    display: none;
+
+    /* Espaçamento e preenchimento */
+    padding: 0 12px;
+    margin-bottom: 8px;
+
+    /* Flex column para organizar items verticalmente */
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Mostra o submenu quando o menu item está aberto */
+.menu-item-collapsible.open .submenu {
+    display: flex;
+}
+
+/* Links dentro do submenu */
+.submenu-link {
+    /* Herda estilos de links da sidebar */
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 15px;
+    margin-bottom: 0;
+    color: #d8d8d8;
+    text-decoration: none;
+    border-radius: 6px;
+
+    /* Tamanho de font um pouco menor para indicar que é subnível */
+    font-size: 14px;
+
+    /* Transição para efeitos */
+    transition: all 0.3s ease;
+
+    /* Borda esquerda laranja para indicar subnível */
+    border-left: 3px solid transparent;
+    padding-left: 12px;
+}
+
+/* Hover no link do submenu */
+.submenu-link:hover,
+.submenu-link.active {
+    color: white;
+    background-color: rgba(242, 140, 40, 0.2); /* Laranja bem claro */
+    border-left-color: #f28c28; /* Borda laranja */
+}
+
+/*
+ * RODAPÉ DA SIDEBAR
+ * Container para elementos da parte inferior (Configurações e Hamburger)
+ * Sticky position para ficar sempre na parte inferior, mesmo com scroll
+ */
+.sidebar-footer {
+    /* Flex layout horizontal para alinhar elementos lado a lado */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    /* Espaçamento */
+    padding: 12px;
+
+    /* Borda superior opcional para separar do menu */
+    border-top: 1px solid #3a3f45;
+}
+
+/*
+ * BOTÃO CONFIGURAÇÕES
+ * Ícone de engrenagem no rodapé da sidebar
+ */
+.sidebar-config-btn {
+    /* Estilos similares aos links do menu */
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    color: #d8d8d8;
+    text-decoration: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1; /* Cresce para ocupar espaço disponível */
+}
+
+/* Hover no botão de configurações */
+.sidebar-config-btn:hover {
+    color: white;
+    background-color: #f28c28;
+}
+
+/* Ícone da engrenagem */
+.sidebar-config-btn i {
+    font-size: 18px;
+}
+
+/*
+ * BOTÃO HAMBURGER NO RODAPÉ
+ * Move os 3 traços/hambúrguer do header para o rodapé da sidebar (desktop only)
+ * Classe hide-mobile oculta em responsivo mobile
+ */
+.sidebar-hamburger {
+    /* Altura e largura iguais para forma quadrada */
+    width: 40px;
+    height: 40px;
+
+    /* Layout flex para centralizar o ícone */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Estilos do botão */
+    background: transparent;
+    border: 1px solid #3a3f45;
+    border-radius: 6px;
+
+    /* Cor e tamanho do ícone */
+    color: #f28c28;
+    font-size: 18px;
+    cursor: pointer;
+
+    /* Transição */
+    transition: all 0.3s ease;
+}
+
+/* Hover no hamburger */
+.sidebar-hamburger:hover {
+    background-color: rgba(242, 140, 40, 0.1);
+    border-color: #f28c28;
+}
+
+/* Classe para esconder elementos apenas em mobile */
+.hide-mobile {
+    display: block; /* Visível por padrão em desktop */
+}
 
 /* Estado contraído aplicado via classe .sidebar-contraida no container */
 
@@ -343,6 +573,16 @@ h1:focus {
         justify-content: center;
         padding: 14px 8px;
     }
+
+    /* Esconde o hamburger e configurações no rodapé em mobile */
+    .hide-mobile {
+        display: none;
+    }
+
+    /* Mostra o hamburger mobile no header em mobile */
+    .header-menu-btn-mobile {
+        display: inline-block; /* Visível apenas em mobile */
+    }
 }
 
 /* Novos estilos para comportamento responsivo e interação */
@@ -377,6 +617,62 @@ h1:focus {
     .sidebar.collapsed .sidebar-menu span {
         display: none;
     }
+
+/* 
+ * RODAPÉ QUANDO SIDEBAR CONTRAÍDA
+ * Reorganiza botões em coluna vertical (Configurações em cima, Hamburger embaixo)
+ * Centraliza os elementos para melhor visualização em modo contraído
+ */
+.sidebar.collapsed .sidebar-footer {
+    /* Muda para layout vertical (de cima para baixo) */
+    flex-direction: column;
+
+    /* Alinha os botões ao centro (horizontalmente) */
+    align-items: center;
+
+    /* Remove o espaço entre (já que está em coluna) */
+    justify-content: center;
+
+    /* Aumenta o gap vertical para separar melhor os botões */
+    gap: 12px;
+
+    /* Padding menor porque está mais vertical */
+    padding: 8px;
+}
+
+/* Configurações quando sidebar contraída: preenche a largura disponível */
+.sidebar.collapsed .sidebar-config-btn {
+    /* Centraliza o ícone */
+    justify-content: center;
+
+    /* Remove o flex: 1 para não esticar */
+    flex: none;
+
+    /* Tamanho fixo para manter quadrado */
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+/* Remove o gap entre ícone e span quando contraído */
+.sidebar.collapsed .sidebar-config-btn,
+.sidebar.collapsed .sidebar-hamburger {
+    gap: 0;
+}
+
+/* Esconde o texto do botão de configurações quando contraído */
+.sidebar.collapsed .sidebar-config-btn span {
+    display: none;
+}
+
+/* 
+ * SETA DO DROPDOWN QUANDO CONTRAÍDO
+ * Esconde a seta para não ficar visível quando só há ícones
+ */
+.sidebar.collapsed .menu-button-collapsible .arrow-icon {
+    /* Esconde a seta quando a sidebar está contraída */
+    display: none;
+}
 
 /*
  * OVERLAY (Sobreposição escura)
@@ -465,12 +761,29 @@ h1:focus {
 @media (max-width: 768px) {
     /* por padrão no mobile ocultamos os spans (ícones apenas) -- reativar quando .open */
     .sidebar .sidebar-brand span,
-    .sidebar .sidebar-menu span {
+    .sidebar .sidebar-menu span,
+    .sidebar .submenu-link span {
         display: none;
     }
 
     .sidebar.open .sidebar-brand span,
-    .sidebar.open .sidebar-menu span {
+    .sidebar.open .sidebar-menu span,
+    .sidebar.open .submenu-link span {
+        display: inline-block;
+    }
+
+    /* Centraliza os links e botões do menu em mobile */
+    .sidebar.open .sidebar-menu a,
+    .sidebar.open .menu-button-collapsible {
+        justify-content: center;
+        text-align: center;
+        padding: 13px 8px;
+    }
+
+    /* Mostra a seta do dropdown em mobile (diferente de desktop) */
+    /* Muda o margin-left: auto para static para ficar após o texto */
+    .sidebar.open .menu-button-collapsible .arrow-icon {
+        margin-left: 0;
         display: inline-block;
     }
 

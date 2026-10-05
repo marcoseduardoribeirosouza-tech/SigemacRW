@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -9,6 +9,9 @@
 
   <ItemGroup>
     <Folder Include="Components\Pages\Estoque\" />
+    <Folder Include="Components\Pages\Cadastros\" />
+    <Folder Include="Components\Pages\Historico\" />
+    <Folder Include="Components\Pages\Configuracoes\" />
   </ItemGroup>
 
 </Project>
