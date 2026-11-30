@@ -2,7 +2,88 @@
 
 <PageTitle>Dashboard - SIGEMAC</PageTitle>
 
-<div class="dashboard">
-    <h1>Dashboard</h1>
-    <p>Bem-vindo ao SIGEMAC.</p>
-</div>
+<main class="dashboard">
+    <header class="dashboard-heading">
+        <div>
+            <span class="eyebrow">VISÃO GERAL</span>
+            <h1>Dashboard</h1>
+            <p>Acompanhe os principais indicadores do seu negócio.</p>
+        </div>
+        <span class="updated-label"><span class="status-dot"></span> Painel atualizado</span>
+    </header>
+
+    <section class="metrics" aria-label="Indicadores">
+        <article class="metric-card customers">
+            <div class="metric-top"><span class="metric-icon" aria-hidden="true">♙</span><span class="metric-caption">CADASTRO</span></div>
+            <p class="metric-value">300.000</p>
+            <h2>Clientes cadastrados</h2>
+            <p class="metric-note">Base total de clientes</p>
+        </article>
+        <article class="metric-card inventory">
+            <div class="metric-top"><span class="metric-icon" aria-hidden="true">▦</span><span class="metric-caption">INVENTÁRIO</span></div>
+            <p class="metric-value">20.001</p>
+            <h2>Itens em estoque</h2>
+            <p class="metric-note">Produtos disponíveis</p>
+        </article>
+        <article class="metric-card sales">
+            <div class="metric-top"><span class="metric-icon" aria-hidden="true">↗</span><span class="metric-caption">COMERCIAL</span></div>
+            <p class="metric-value">3</p>
+            <h2>Vendas cadastradas</h2>
+            <p class="metric-note">Vendas registradas no sistema</p>
+        </article>
+        <article class="metric-card orders">
+            <div class="metric-top"><span class="metric-icon" aria-hidden="true">◷</span><span class="metric-caption">OPERAÇÃO</span></div>
+            <p class="metric-value">1</p>
+            <h2>Pedidos em andamento</h2>
+            <p class="metric-note">Aguardando acompanhamento</p>
+        </article>
+    </section>
+
+    <section class="welcome-panel">
+        <div class="welcome-mark" aria-hidden="true">S</div>
+        <div>
+            <span class="eyebrow">SIGEMAC</span>
+            <h2>Gestão clara, em um só lugar.</h2>
+            <p>Use o menu ao lado para acessar cadastros, vendas, estoque e registros.</p>
+        </div>
+    </section>
+
+    <section class="dashboard-lower" aria-label="Acesso e movimentações">
+        <article class="dashboard-panel quick-panel">
+            <div class="panel-heading">
+                <div><span class="eyebrow">ATALHOS</span><h2>Acesso rápido</h2></div>
+                <span class="panel-heading-icon" aria-hidden="true">↗</span>
+            </div>
+            <nav class="quick-links" aria-label="Acessos rápidos">
+                <a href="/cadastro/cliente" class="quick-link">
+                    <span class="quick-link-icon customer-link" aria-hidden="true">♙</span>
+                    <span><strong>Novo cliente</strong><small>Adicione um cliente ao sistema</small></span>
+                    <span class="quick-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="/estoque" class="quick-link">
+                    <span class="quick-link-icon stock-link" aria-hidden="true">▦</span>
+                    <span><strong>Consultar estoque</strong><small>Confira os produtos disponíveis</small></span>
+                    <span class="quick-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="/vendas" class="quick-link">
+                    <span class="quick-link-icon sales-link" aria-hidden="true">↗</span>
+                    <span><strong>Registrar venda</strong><small>Acesse a área de vendas</small></span>
+                    <span class="quick-arrow" aria-hidden="true">→</span>
+                </a>
+            </nav>
+        </article>
+
+        <article class="dashboard-panel activity-panel">
+            <div class="panel-heading">
+                <div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Movimentações recentes</h2></div>
+                <a href="/historico" class="see-all">Ver histórico <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="activity-empty">
+                <span class="activity-empty-icon" aria-hidden="true">◷</span>
+                <h3>Seu histórico começa aqui</h3>
+                <p>As movimentações de estoque e vendas aparecerão nesta área para facilitar o acompanhamento.</p>
+                <a href="/historico">Acessar histórico <span aria-hidden="true">→</span></a>
+            </div>
+        </article>
+    </section>
+</main>
