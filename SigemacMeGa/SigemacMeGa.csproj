@@ -7,11 +7,4 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="Components\Pages\Estoque\" />
-    <Folder Include="Components\Pages\Cadastros\" />
-    <Folder Include="Components\Pages\Historico\" />
-    <Folder Include="Components\Pages\Configuracoes\" />
-  </ItemGroup>
-
 </Project>
